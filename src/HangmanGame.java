@@ -1,14 +1,24 @@
 public class HangmanGame {
     private String mysteryWord;
-    private char[] guesseWord;
+    private char[] guessedWord;
     private final int hp;
-    private String usedSymbols;
+    private String usedSymbols = "";
 
     public HangmanGame(int hp){
         this.hp = hp;
     }
+    public void checkLetter(String s){
+        s = s.toLowerCase();
+        char letter = s.charAt(0);
 
-    public void start(){
-        String[] words = {"морковь", "кот", "собака", "снеговик", "санта"};
+        if (!usedSymbols.contains(s)){
+            if (mysteryWord.contains(s)){
+                for (int i = 0; i < mysteryWord.length(); i++){
+                    if (mysteryWord.charAt(i) == letter){
+                        guessedWord[i] = letter;
+                    }
+                }
+            }
+        }
     }
 }
